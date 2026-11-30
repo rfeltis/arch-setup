@@ -8,6 +8,7 @@
     fish_links:
       - config.fish
       - functions/fish_greeting.fish
+    paru_dir: "{{ lookup('env', 'HOME') }}/.config/paru"
     packages:
       # KDE
       - plasma-meta
@@ -326,6 +327,19 @@
             path: /tmp/paru-bin
             state: absent
 
+    - name: Create the paru config directory
+      ansible.builtin.file:
+        path: "{{ paru_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Link the paru config from the repo
+      ansible.builtin.file:
+        src: "{{ playbook_dir }}/paru/paru.conf"
+        dest: "{{ paru_dir }}/paru.conf"
+        state: link
+        force: true
+
     - name: List installed packages
       ansible.builtin.command: pacman -Qq
       register: installed
@@ -352,7 +366,7 @@
 
         - name: Install with paru
           ansible.builtin.command:
-            cmd: paru -S --noconfirm --needed --skipreview {{ item }}
+            cmd: paru -S --noconfirm --needed --skipreview --nosudoloop {{ item }}
           loop: "{{ missing }}"
           changed_when: true
 
