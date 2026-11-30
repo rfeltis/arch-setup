@@ -11,4 +11,4 @@ abbr -a ll 'eza -l --group-directories-first --icons --git'
 abbr -a la 'eza -la --group-directories-first --icons --git'
 abbr -a lt 'eza --tree --level=2 --icons'
 abbr -a top btop
-abbr -a up 'paru --noconfirm'
+abbr -a up 'paru -Syu --noconfirm'
