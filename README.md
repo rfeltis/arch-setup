@@ -15,7 +15,11 @@ Sunshine (the Moonlight host) is installed from the AUR only when the hostname
 is `livingroom`. Other machines skip it.
 
 On `stryketopia`, the Canon printer driver (`cnrdrvcups-lb-bin`) is installed
-from the AUR.
+from the AUR, and `display-switch` is installed from its upstream GitHub
+release binary (`/usr/local/bin/display_switch`) with the config and systemd
+unit in `display-switch/`. It watches for the Dygma Raise 2 connecting or
+disconnecting and switches the monitor between DisplayPort 1 (Linux) and HDMI 1
+(Windows) over DDC/CI.
 
 Also on `stryketopia`, `192.168.1.2:/mnt/data/torrents` is mounted over SSHFS
 at `~/torrents`. It's added to `/etc/fstab` as a systemd automount, so it
