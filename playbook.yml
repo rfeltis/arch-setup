@@ -90,6 +90,8 @@
 
     flatpak_packages:
       - com.core447.StreamController
+    streamcontroller_dir: "{{ lookup('env', 'HOME') }}/.var/app/com.core447.StreamController/data"
+    feishin_plugin_src: "{{ lookup('env', 'HOME') }}/code/feishin-streamdeck-plugin/streamcontroller-plugin/com_stryke_FeishinCompanion"
 
     # Mounted on first access, so boot doesn't wait for the server
     torrents_mount_src: "stryke@192.168.1.2:/mnt/data/torrents"
@@ -469,3 +471,74 @@
       ansible.builtin.command: udevadm trigger
       when: streamdeck_udev.changed
       changed_when: true
+
+    - name: Restore StreamController config on stryketopia
+      when: ansible_hostname == 'stryketopia'
+      block:
+        - name: Create StreamController data directories
+          ansible.builtin.file:
+            path: "{{ streamcontroller_dir }}/{{ item }}"
+            state: directory
+            mode: "0755"
+          loop:
+            - pages
+            - settings/decks
+            - plugins
+
+        - name: Restore StreamController pages
+          ansible.builtin.copy:
+            src: "{{ playbook_dir }}/streamcontroller/pages/{{ item }}"
+            dest: "{{ streamcontroller_dir }}/pages/{{ item }}"
+            mode: "0600"
+          loop:
+            - Home.json
+            - FeishinAlbums.json
+
+        - name: Restore StreamController deck settings
+          ansible.builtin.copy:
+            src: "{{ playbook_dir }}/streamcontroller/settings/decks/WA3331PLGBX.json"
+            dest: "{{ streamcontroller_dir }}/settings/decks/WA3331PLGBX.json"
+            mode: "0600"
+
+        - name: Restore default StreamController app settings
+          ansible.builtin.copy:
+            src: "{{ playbook_dir }}/streamcontroller/settings/settings.json"
+            dest: "{{ streamcontroller_dir }}/settings/settings.json"
+            mode: "0600"
+            force: false
+
+        - name: Check StreamController Flatpak overrides
+          ansible.builtin.command: flatpak override --user --show com.core447.StreamController
+          register: streamcontroller_overrides
+          changed_when: false
+          check_mode: false
+
+        - name: Allow StreamController Flatpak read-only access to /tmp for browser artwork
+          ansible.builtin.command: flatpak override --user --filesystem=/tmp:ro com.core447.StreamController
+          when: "'/tmp:ro' not in streamcontroller_overrides.stdout"
+          changed_when: true
+
+        - name: Check if StreamController MediaPlugin is installed
+          ansible.builtin.stat:
+            path: "{{ streamcontroller_dir }}/plugins/com_core447_MediaPlugin"
+          register: streamcontroller_media_plugin
+
+        - name: Apply active-player MediaController patch to MediaPlugin
+          ansible.builtin.copy:
+            src: "{{ playbook_dir }}/streamcontroller/patches/MediaController.py"
+            dest: "{{ streamcontroller_dir }}/plugins/com_core447_MediaPlugin/MediaController.py"
+            mode: "0644"
+          when: streamcontroller_media_plugin.stat.exists
+
+        - name: Check if FeishinCompanion plugin checkout exists
+          ansible.builtin.stat:
+            path: "{{ feishin_plugin_src }}"
+          register: feishin_plugin_checkout
+
+        - name: Link FeishinCompanion plugin into StreamController
+          ansible.builtin.file:
+            src: "{{ feishin_plugin_src }}"
+            dest: "{{ streamcontroller_dir }}/plugins/com_stryke_FeishinCompanion"
+            state: link
+            force: true
+          when: feishin_plugin_checkout.stat.exists

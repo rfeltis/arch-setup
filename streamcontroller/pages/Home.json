@@ -1,0 +1,168 @@
+{
+    "keys": {
+        "0x0": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_MediaPlugin::PlayPause",
+                            "settings": {
+                                "show_label": true,
+                                "show_thumbnail": true,
+                                "idle_icon": ""
+                            },
+                            "comment": "Play/Pause"
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        },
+        "1x0": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_MediaPlugin::Previous",
+                            "settings": {
+                                "show_label": true,
+                                "show_thumbnail": true,
+                                "idle_icon": ""
+                            }
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        },
+        "2x0": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_MediaPlugin::Next",
+                            "settings": {
+                                "show_label": true,
+                                "show_thumbnail": true
+                            }
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        },
+        "0x1": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_DeckPlugin::ChangePage",
+                            "settings": {
+                                "selected_page": "/home/stryke/.var/app/com.core447.StreamController/data/pages/FeishinAlbums.json"
+                            }
+                        }
+                    ],
+                    "media": {
+                        "path": "/home/stryke/.var/app/com.core447.StreamController/data/plugins/com_stryke_FeishinCompanion/assets/plugin_icon.png"
+                    },
+                    "labels": {
+                        "bottom": {
+                            "text": "Albums"
+                        }
+                    },
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        }
+    },
+    "dials": {
+        "3": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "HomeAssistantPlugin::LevelDial",
+                            "settings": {
+                                "entity": {
+                                    "version": 1,
+                                    "domain": "light",
+                                    "entity": "light.office_elgato_key_light_mk_2"
+                                },
+                                "level": {
+                                    "step": 10,
+                                    "label": "",
+                                    "batch_delay": 150,
+                                    "customizations": []
+                                },
+                                "version": 1
+                            }
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        },
+        "2": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "HomeAssistantPlugin::LevelDial",
+                            "settings": {
+                                "entity": {
+                                    "version": 1,
+                                    "domain": "light",
+                                    "entity": "light.key_light_color_temp"
+                                },
+                                "level": {
+                                    "step": 10,
+                                    "label": "Color Temp",
+                                    "batch_delay": 150,
+                                    "customizations": []
+                                },
+                                "version": 1
+                            }
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "screensaver": {
+        "enable": true,
+        "media-path": null,
+        "loop": false,
+        "fps": 30,
+        "time-delay": 2,
+        "brightness": 31.61904761904762,
+        "source": "file",
+        "folder-path": "",
+        "rotation-interval": 5
+    },
+    "brightness": {
+        "value": 50
+    },
+    "background": {
+        "media-path": "",
+        "enable": false,
+        "loop": true,
+        "fps": 30,
+        "source": "file",
+        "folder-path": "",
+        "rotation-interval": 5
+    }
+}

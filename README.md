@@ -37,7 +37,15 @@ Rust build is needed.
 
 StreamController (`com.core447.StreamController`) is installed via Flatpak from
 Flathub (the AUR packages are orphaned), along with the Elgato Stream Deck udev
-rules in `udev/60-streamdeck.rules`.
+rules in `udev/60-streamdeck.rules`. On `stryketopia`, the playbook also
+restores the Stream Deck pages, deck settings, default app settings, Flatpak
+`/tmp:ro` override (for `plasma-browser-integration` artwork), and the
+active-player `MediaController.py` patch from `streamcontroller/` (and links
+`com_stryke_FeishinCompanion` if `~/code/feishin-streamdeck-plugin` is present).
+Plugin credentials (`HomeAssistantPlugin` and `com_stryke_FeishinCompanion`
+settings) are intentionally excluded and need to be re-entered after a fresh
+install, along with installing store plugins (`MediaPlugin`, `HomeAssistantPlugin`,
+etc.) before re-running `./apply.sh` to apply the `MediaController.py` patch.
 
 The open kernel modules require a Turing or newer NVIDIA GPU. Older cards need
 a legacy driver instead and are not supported by this setup. DKMS uses the

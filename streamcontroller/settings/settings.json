@@ -1,0 +1,22 @@
+{
+    "general": {
+        "app-launches": 16,
+        "show-donate-window": false
+    },
+    "system": {
+        "keep-running": true,
+        "lock-on-lock-screen": false
+    },
+    "ai": {
+        "provider": "gemini",
+        "base_urls": {
+            "gemini": "https://generativelanguage.googleapis.com/v1beta"
+        },
+        "models": {
+            "gemini": "gemini-2.5-pro"
+        }
+    },
+    "store": {
+        "responsibility-notes-agreed": true
+    }
+}
