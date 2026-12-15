@@ -30,6 +30,8 @@
       - less
       - vim
       - mpv
+      - ffmpeg
+      - python
       - opencode
       # apps
       - handbrake
@@ -92,6 +94,7 @@
       - com.core447.StreamController
     streamcontroller_dir: "{{ lookup('env', 'HOME') }}/.var/app/com.core447.StreamController/data"
     feishin_plugin_src: "{{ lookup('env', 'HOME') }}/code/feishin-streamdeck-plugin/streamcontroller-plugin/com_stryke_FeishinCompanion"
+    cuewall_src: "{{ lookup('env', 'HOME') }}/code/cuewall-mpv"
 
     # Mounted on first access, so boot doesn't wait for the server
     torrents_mount_src: "stryke@192.168.1.2:/mnt/data/torrents"
@@ -542,3 +545,38 @@
             state: link
             force: true
           when: feishin_plugin_checkout.stat.exists
+
+    - name: Install CueWall native video multiplexer system-wide
+      tags:
+        - cuewall
+      block:
+        - name: Check if cuewall-mpv checkout exists
+          ansible.builtin.stat:
+            path: "{{ cuewall_src }}/install.sh"
+          register: cuewall_checkout
+
+        - name: Clone cuewall-mpv repository if missing
+          ansible.builtin.command:
+            cmd: gh repo clone rfeltis/cuewall-mpv "{{ cuewall_src }}"
+          when: not cuewall_checkout.stat.exists
+          register: cuewall_clone
+          failed_when: false
+          changed_when: cuewall_clone.rc == 0
+
+        - name: Re-check cuewall-mpv installer
+          ansible.builtin.stat:
+            path: "{{ cuewall_src }}/install.sh"
+          register: cuewall_installer
+
+        - name: Run CueWall system-wide installer
+          become: true
+          ansible.builtin.command:
+            cmd: "{{ cuewall_src }}/install.sh --system"
+          when: cuewall_installer.stat.exists
+          changed_when: true
+
+        - name: Refresh KDE desktop service cache for CueWall
+          ansible.builtin.command: kbuildsycoca6 --noincremental
+          when: cuewall_installer.stat.exists
+          failed_when: false
+          changed_when: false
