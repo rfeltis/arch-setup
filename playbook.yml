@@ -44,8 +44,10 @@
       - feishin
       - signal-desktop
       - flatpak
-      # build deps for AUR packages
+      # build deps for AUR packages & native apps
       - base-devel
+      - cmake
+      - qt6-base
       - git
       - dkms
       - linux-headers
