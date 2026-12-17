@@ -89,6 +89,7 @@
 
     stryketopia_aur_packages:
       - cnrdrvcups-lb-bin
+      - nvenc
 
     display_switch_version: "1.4.1"
 
