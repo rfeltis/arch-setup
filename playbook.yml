@@ -43,6 +43,7 @@
       - mumble
       - feishin
       - signal-desktop
+      - halloy
       - flatpak
       # build deps for AUR packages & native apps
       - base-devel
